@@ -1,13 +1,11 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SapaController;
 use App\Http\Controllers\ProductController;
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
 
 Route::get('/home', function () {
     return 'Selamat pagi dunia, 707082400142';
@@ -55,9 +53,21 @@ Route::get('/sapa', [SapaController::class, 'index']);
 
 
 // Satu controller dapat memiliki beberapa method
-Route::get('/product', [ProductController::class, 'index']); //untuk menampilkan data 
+//Route::get('/product', [ProductController::class, 'index']); //untuk menampilkan data 
+//Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
+//Route::post('/product', [ProductController::class, 'store']);
+//Route::resource('product', ProductController::class);
+
+// Routing ProductController
+Route::get('/product', [ProductController::class, 'index']);
 Route::get('/product/addProduct', [ProductController::class, 'addProduct']);
 Route::post('/product', [ProductController::class, 'store']);
+Route::get('/product/{id}', [ProductController::class, 'show']);
+Route::get('/product/{id}/edit', [ProductController::class, 'edit']);
+Route::put('/product/{id}', [ProductController::class, 'update']);
+Route::delete('/product/{id}', [ProductController::class, 'destroy']);
+
+Route::resource('category', CategoryController::class);
 
 
 
